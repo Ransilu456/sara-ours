@@ -1,14 +1,14 @@
 # Saranath College Website
 
-The Saranath College website and content-management interface. The application is a single-origin TypeScript project: React and Vite provide the frontend, and Express serves the API, static media, and production frontend.
+The Saranath College website and content-management interface. React and Vite provide the frontend, while Express serves the API, static media, and production frontend.
 
-> **Production readiness:** the backend currently keeps application records in process memory. Admin edits, users, feedback, sessions, and audit history are lost when the process restarts. Add and verify persistent database storage before using the admin panel for live content.
+> **Not production-ready for content management:** application records are currently held in process memory. Admin edits, users, feedback, sessions, and audit history are lost when the server restarts. Firebase is the planned persistent backend, but it has not been integrated yet.
 
 ## Features
 
 - Public college website with news, events, academics, clubs, houses, and gallery pages
-- Admin interface for managing site content and uploaded images
-- Express JSON API with request validation
+- Admin interface for changing news, events, gallery photos, feedback, and sports results
+- Express JSON API with request validation, password hashing, session controls, and login rate limits
 - Same-origin frontend and API in development and production
 
 ## Technology
@@ -16,33 +16,51 @@ The Saranath College website and content-management interface. The application i
 - React 19, TypeScript, React Router, TanStack Query
 - Vite 6 and Tailwind CSS 4
 - Node.js, Express 5, and Zod
+- Firebase is a planned backend migration, not an active dependency
 
-## Configuration
+## Admin account setup
 
-Configure environment variables through your shell, IDE, or hosting platform. The application does not load `.env` files automatically; `.env.example` lists the supported variable names.
+The backend can provision an initial superadmin from environment variables when it starts. Credentials are checked and the password is hashed on the server; login is never validated in the frontend.
 
 | Variable | Purpose |
 | --- | --- |
-| `PORT` | Port provided by the runtime; defaults to `3000` |
+| `ADMIN_USERNAME` | Initial superadmin username; an email address such as `admin@gmail.com` is accepted |
+| `ADMIN_PASSWORD` | Initial superadmin password; must meet the backend password rules |
+| `ADMIN_FULL_NAME` | Optional display name for the initial superadmin |
 | `SECRET_KEY` | Stable secret used for sessions and cryptographic operations |
 | `DATA_ENCRYPTION_KEY` | Stable key used to encrypt protected data |
-| `ADMIN_USERNAME` | Optional initial superadmin username |
-| `ADMIN_PASSWORD` | Optional initial superadmin password; must meet the project password rules |
-| `ADMIN_FULL_NAME` | Optional display name for the initial superadmin |
+| `PORT` | Port provided by the runtime; defaults to `3000` |
 | `NODE_ENV` | Set to `production` for a production deployment |
 
-Use long, unique secret values and keep them stable across restarts. Never commit production credentials or place secrets in frontend code.
+For local development, copy `.env.example` to `.env` and set these values there, or provide them through your shell or IDE. The backend loads the root `.env` at startup; environment values already set by the shell or hosting platform take precedence. `.env` is ignored by Git. `ADMIN_USERNAME` may be `admin@gmail.com`; set `ADMIN_PASSWORD` to a private password of at least 12 characters with letters and numbers, plus either mixed case or a symbol. The backend rejects common passwords and passwords containing the username.
+
+`admin123` is intentionally rejected: it is too short and predictable. Do not add a shared default password to source control, frontend code, or a public deployment. Keep credentials and cryptographic keys private and stable across restarts.
+
+## Firebase backend plan
+
+The intended next step is to move persistent application data to Firebase's no-cost Spark plan where its quotas and supported services fit the site. This repository still uses the Express API and in-memory store; no Firebase project, SDK, database, or authentication integration is configured.
+
+Before migration:
+
+1. Choose Firebase Authentication and Firestore services, and verify current Spark-plan quotas for the expected traffic and data.
+2. Keep privileged Firebase Admin credentials only in the trusted server environment. Never bundle service-account credentials or secrets into Vite variables or browser code.
+3. Verify Firebase ID tokens in the Express API and enforce admin roles on the server. Do not rely on hidden controls or client-side checks for authorization.
+4. Define Firestore security rules that deny untrusted client writes, then test the rules and role boundaries.
+5. Keep school identity, principal information, academic pathways, clubs, history, and house definitions as static source data. Do not copy these reference values into Firestore.
+6. Persist only content that staff actively change, such as news, events, gallery updates, feedback, and sports points. Use Firebase Authentication for accounts and roles; plan uploads, backups, export, and recovery separately.
+7. Keep the current Express API as the trusted boundary until the Firebase migration and security rules have been tested.
+
+The admin panel intentionally does not expose editors for static college details. This keeps reference content out of the future database and avoids unnecessary writes. The Spark plan has quotas and service limitations; it should not be treated as unlimited hosting or storage. Confirm current Firebase pricing and feature availability before deployment. Until persistent storage, authentication, authorization, backups, and recovery are verified, do not use this app for live administrative data.
 
 ## Project structure
 
 ```text
 backend/
   assets/
-    public/               # Static images served by Express at /assets
-      branding/           # Favicon and college marks
-      school/             # Named school images grouped by subject
-      seed/               # Starter content images
-    source-images/        # Original source images; not publicly served
+    public/               # Images served by Express at /assets
+      branding/           # College marks and branding
+      school/             # School photography grouped by subject
+    source-images/        # Original images; not publicly served
   data/                   # Seed content and in-memory application store
   routes/                 # Public, authentication, and admin API routes
   security/               # Sessions, authentication, and security helpers
@@ -51,23 +69,24 @@ backend/
   types.ts                # Backend data types
 frontend/
   src/
+    admin/                # Admin app, authentication, shared UI, and pages
     app/                  # React startup, routes, and global styles
-    features/admin/       # Admin interface
-    features/site/        # Public website pages
-    components/           # Shared React components
+    components/           # Shared content, layout, school, and UI components
     lib/                  # API client, hooks, and utilities
+    pages/                # Public page-specific components
+    ErrorPage.tsx          # Error boundary page
+    NotFound.tsx           # Not-found page
 data/
   uploads/                # Runtime admin uploads; created by the server
-docs/                     # Architecture, content, frontend, and deployment guides
 dist/                     # Generated production frontend; do not edit directly
 ```
 
-### Image and upload conventions
+### Images and uploads
 
-- Commit bundled images under `backend/assets/public/`. Express serves them from `/assets/...`; for example, `backend/assets/public/school/campus/hero-sunset.jpeg` is available at `/assets/school/campus/hero-sunset.jpeg`.
-- Use descriptive, lowercase, hyphen-separated filenames and keep images in the appropriate category folder.
+- Commit bundled images under `backend/assets/public/`. Express serves these at `/assets/...`; for example, `backend/assets/public/school/campus/hero-sunset.jpeg` is available at `/assets/school/campus/hero-sunset.jpeg`.
+- Use descriptive, lowercase, hyphen-separated filenames in the appropriate category folder.
 - Original/unoptimized files are kept under `backend/assets/source-images/`; this directory is not mounted as a public URL.
-- Admin uploads are stored separately under `data/uploads/` and served from `/uploads/...`. This directory must be writable and backed up by the deployment host.
+- Admin uploads are stored separately under `data/uploads/` and served from `/uploads/...`. The directory must be writable and backed up by the deployment host.
 
 ## Development and validation
 
@@ -85,25 +104,8 @@ npm run lint
 npm run build
 ```
 
-## Production deployment
+## Current deployment notes
 
-The production frontend is generated by `npm run build`. The Express server must remain running to serve the frontend, API, bundled images, and uploads; static-only hosting is not sufficient.
+The production frontend is generated by `npm run build`. The Express server serves the frontend, API, bundled images, and uploads; static-only hosting is not sufficient for the current API.
 
-Typical deployment steps:
-
-1. Use a Node.js host that supports a continuously running application.
-2. Install locked dependencies with `npm ci`.
-3. Configure the environment variables listed above in the host's private settings.
-4. Build with `npm run build`.
-5. Start with `npm run start` and use the host-provided `PORT`.
-6. Configure persistent storage and backups for uploads.
-7. Verify `/api/health`, the public site, and `/admin`.
-
-**Do not use the current in-memory store for live administrative data.** Records are lost on restart or redeploy. A persistent database, migrations, backups, and recovery testing are prerequisites for production content management.
-
-## Documentation
-
-- [Application architecture and deployment](./docs/APPLICATION-GUIDE.md)
-- [Content management and storage](./docs/CONTENT-MANAGEMENT.md)
-- [Frontend structure](./docs/FRONTEND.md)
-- [cPanel deployment notes](./docs/DEPLOY-CPANEL.md)
+The existing in-memory store is not suitable for live administrative data. Complete and test the planned Firebase migration, secure server-side authorization, persistent upload storage, backups, and recovery before using the admin panel in production.

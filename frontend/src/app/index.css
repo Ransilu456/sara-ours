@@ -1,12 +1,20 @@
 @import "tailwindcss";
-@import "@fontsource/poppins/400.css";
-@import "@fontsource/poppins/500.css";
-@import "@fontsource/poppins/600.css";
-@import "@fontsource/poppins/700.css";
-@import "@fontsource/noto-sans-sinhala/400.css";
-@import "@fontsource/noto-sans-sinhala/500.css";
-@import "@fontsource/noto-sans-sinhala/600.css";
-@import "@fontsource/noto-sans-sinhala/700.css";
+@import "@fontsource/cormorant-garamond/latin-400.css";
+@import "@fontsource/cormorant-garamond/latin-500.css";
+@import "@fontsource/cormorant-garamond/latin-600.css";
+@import "@fontsource/cormorant-garamond/latin-700.css";
+@import "@fontsource/cormorant-garamond/latin-400-italic.css";
+@import "@fontsource/host-grotesk/latin-300.css";
+@import "@fontsource/host-grotesk/latin-400.css";
+@import "@fontsource/host-grotesk/latin-500.css";
+@import "@fontsource/host-grotesk/latin-600.css";
+@import "@fontsource/host-grotesk/latin-700.css";
+@import "@fontsource/noto-sans-sinhala/sinhala-400.css";
+@import "@fontsource/noto-sans-sinhala/sinhala-500.css";
+@import "@fontsource/noto-sans-sinhala/sinhala-600.css";
+@import "@fontsource/noto-sans-sinhala/sinhala-700.css";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
   --color-navy-950: #030b20;
@@ -24,7 +32,8 @@
   --color-muted: #6d7178;
   --color-line: #e1e3e6;
 
-  --font-sans: "Poppins", "Noto Sans Sinhala", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Host Grotesk", "Noto Sans Sinhala", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sinhala: "Noto Sans Sinhala", sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -72,6 +81,27 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     overflow-x: clip;
+    --scroll-track: var(--color-paper);
+    --scroll-thumb: var(--color-navy-700);
+  }
+
+  html[data-public-theme="light"] {
+    --scroll-track: #f5f4f1;
+    --scroll-thumb: #777777;
+  }
+
+  html[data-public-theme="dark"] {
+    --scroll-track: #050505;
+    --scroll-thumb: #666666;
+  }
+
+  html[data-public-theme] :focus-visible {
+    outline-color: #737373;
+  }
+
+  html[data-public-theme] ::selection {
+    background: #d4d4d4;
+    color: #111111;
   }
 
   body {
@@ -89,7 +119,7 @@
   }
 
   html {
-    scrollbar-color: var(--color-navy-700) var(--color-paper);
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
     scrollbar-width: thin;
   }
 
@@ -99,17 +129,17 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--color-paper);
+    background: var(--scroll-track);
   }
 
   ::-webkit-scrollbar-thumb {
-    border: 2px solid var(--color-paper);
+    border: 2px solid var(--scroll-track);
     border-radius: 9999px;
-    background: var(--color-navy-700);
+    background: var(--scroll-thumb);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-navy-600);
+    background: #aaaaaa;
   }
 
   ::selection {
@@ -145,7 +175,7 @@
 }
 
 @utility eyebrow {
-  @apply text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold-600 sm:tracking-[0.28em];
+  @apply text-sm font-semibold uppercase tracking-[0.16em] text-gold-600 sm:tracking-[0.2em];
 }
 
 @utility btn {
@@ -212,6 +242,90 @@
 }
 
 @layer components {
+  html[data-admin-theme="light"] {
+    --scroll-track: #f5f5f5;
+    --scroll-thumb: #737373;
+    color-scheme: light;
+  }
+
+  html[data-admin-theme="dark"] {
+    --scroll-track: #111111;
+    --scroll-thumb: #5a5a5a;
+    color-scheme: dark;
+  }
+
+  [data-admin-panel] {
+    --scroll-track: #f5f5f5;
+    --scroll-thumb: #737373;
+    color-scheme: light;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    scrollbar-width: thin;
+  }
+
+  [data-admin-panel][data-theme="dark"] {
+    --scroll-track: #111111;
+    --scroll-thumb: #5a5a5a;
+    color-scheme: dark;
+  }
+
+  [data-admin-panel] * {
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    scrollbar-width: thin;
+  }
+
+  [data-admin-panel]::-webkit-scrollbar,
+  [data-admin-panel] *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  [data-admin-panel]::-webkit-scrollbar-track,
+  [data-admin-panel] *::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+
+  [data-admin-panel]::-webkit-scrollbar-thumb,
+  [data-admin-panel] *::-webkit-scrollbar-thumb {
+    border: 2px solid var(--scroll-track);
+    border-radius: 9999px;
+    background: var(--scroll-thumb);
+  }
+
+  [data-admin-panel]::-webkit-scrollbar-thumb:hover,
+  [data-admin-panel] *::-webkit-scrollbar-thumb:hover {
+    background: #858585;
+  }
+
+  [data-admin-panel] .card {
+    border-radius: 0.25rem;
+    box-shadow: none;
+  }
+
+  [data-admin-panel][data-theme="dark"] .card {
+    border-color: #303030;
+    background-color: #111111;
+  }
+
+  [data-admin-panel] .field {
+    border-radius: 0.25rem;
+  }
+
+  [data-admin-panel][data-theme="dark"] .field {
+    border-color: #3a3a3a;
+    background-color: #151515;
+    color: #f5f5f5;
+  }
+
+  [data-admin-panel][data-theme="dark"] .field::placeholder {
+    color: #a3a3a3;
+  }
+
+  [data-admin-panel][data-theme="dark"] .admin-login-card {
+    border-color: #303030;
+    background-color: #171717;
+    box-shadow: 0 24px 64px rgb(0 0 0 / 35%);
+  }
+
   .section-kicker {
     display: inline-flex;
     align-items: center;
@@ -243,6 +357,11 @@
     color: var(--color-navy-900);
     font-weight: 500;
     text-shadow: 0 1px 2px rgb(255 255 255 / 65%);
+  }
+
+  html[data-public-theme="dark"] .hero-subtitle {
+    color: #f5f5f5;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
   }
 
   .btn-liquid {
