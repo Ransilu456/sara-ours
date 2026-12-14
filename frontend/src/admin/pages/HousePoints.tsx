@@ -3,7 +3,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Minus, Plus, Save } from 'lucide-react'
 import { api, ApiError } from '../../lib/api'
 import type { House } from '../../lib/types'
-import { PageTitle, toast } from '../components/AdminPrimitives'
+import { PageTitle } from '../components/AdminPrimitives'
+import { toast } from '../lib/toast'
 
 export default function HousePoints() {
   const qc = useQueryClient()

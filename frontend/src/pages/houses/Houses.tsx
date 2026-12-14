@@ -78,7 +78,7 @@ export default function Houses() {
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {SPORT_MOMENTS.map((sport) => (
                 <figure key={sport.title} className="min-w-0 border-b border-line pb-4">
-                  <div className="aspect-[4/3] overflow-hidden bg-[#eeece6] dark:bg-neutral-900">
+                  <div className="aspect-4/3 overflow-hidden bg-[#eeece6] dark:bg-neutral-900">
                     <Img src={sport.image} alt={sport.alt} className={`h-full w-full ${sport.fit === 'contain' ? 'object-contain p-2' : 'object-cover'}`} />
                   </div>
                   <figcaption className="mt-4 flex items-baseline justify-between gap-3">

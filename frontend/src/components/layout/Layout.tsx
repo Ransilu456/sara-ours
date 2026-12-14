@@ -1,10 +1,12 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { motion, useReducedMotion } from 'motion/react'
 import Navbar from './Navbar'
 import Footer from './Footer'
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const reduceMotion = useReducedMotion()
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
     window.localStorage.getItem('public-site-theme') === 'light' ? 'light' : 'dark',
   )
@@ -33,9 +35,16 @@ export default function Layout() {
     >
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black dark:focus:bg-white dark:focus:text-black">Skip to content</a>
       <Navbar />
-      <main id="main" className="flex-1">
+      <motion.main
+        id="main"
+        key={pathname}
+        className="flex-1"
+        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: reduceMotion ? 0 : 0.38, ease: [0.16, 1, 0.3, 1] }}
+      >
         <Outlet />
-      </main>
+      </motion.main>
       <Footer />
     </div>
   )

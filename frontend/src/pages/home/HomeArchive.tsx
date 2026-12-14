@@ -118,7 +118,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
             <Link
               key={section.to}
               to={section.to}
-              className="shrink-0 border-r border-line px-4 py-3 text-sm font-semibold uppercase tracking-[0.1em] text-navy-900 transition hover:bg-paper hover:text-crimson-600 first:pl-0 last:border-r-0 sm:flex-1 sm:px-2 sm:text-center"
+              className="shrink-0 border-r border-line px-4 py-3 text-sm font-semibold uppercase tracking-widest text-navy-900 transition hover:bg-paper hover:text-crimson-600 first:pl-0 last:border-r-0 sm:flex-1 sm:px-2 sm:text-center"
             >
               {section.label}
             </Link>
@@ -148,10 +148,10 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
             </div>
           </div>
           <figure className="lg:col-span-7">
-            <div className="aspect-[4/3] overflow-hidden bg-navy-900 sm:aspect-[16/10]">
+            <div className="aspect-4/3 overflow-hidden bg-navy-900 sm:aspect-16/10">
               <Img
                 src={SCHOOL_PHOTOS.heroSunset}
-                alt="Saranath College campus at sunset"
+                alt="Saranath College at sunset"
                 loading="eager"
                 className="h-full w-full object-cover"
               />
@@ -166,7 +166,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
           <article className="min-w-0 lg:col-span-8">
             {featuredNews ? (
               <Link to={`/news/${featuredNews.slug}`} className="group block">
-                <div className={`overflow-hidden ${featuredNews.image_fit === 'contain' ? 'aspect-[4/3] bg-white p-3 sm:p-5' : 'aspect-[16/9] bg-navy-900'}`}>
+                <div className={`overflow-hidden ${featuredNews.image_fit === 'contain' ? 'aspect-4/3 bg-white p-3 sm:p-5' : 'aspect-video bg-navy-900'}`}>
                   <Img
                     src={featuredNews.image}
                     alt={featuredNews.image_alt}
@@ -188,7 +188,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
             ) : news ? (
               <p className="py-6 text-sm leading-6 text-muted">Explore the college’s news and stories.</p>
             ) : (
-              <Skeletons n={1} className="aspect-[16/10] rounded-none" />
+              <Skeletons n={1} className="aspect-16/10 rounded-none" />
             )}
           </article>
 
@@ -254,7 +254,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
               const story = item || fallback
               return (
                 <Link key={story.name} to="/academics" className="group block">
-                  <div className="aspect-[4/3] overflow-hidden bg-navy-900">
+                  <div className="aspect-4/3 overflow-hidden bg-navy-900">
                     <Img src={story.image || fallback.image} alt={story.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
                   </div>
                   <div className="border-b border-line py-4">
@@ -277,7 +277,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {communityCards.map((club) => (
               <Link key={club.id} to="/clubs" className="group block">
-                <div className="aspect-[4/3] overflow-hidden bg-navy-900">
+                <div className="aspect-4/3 overflow-hidden bg-navy-900">
                   <Img src={club.image} alt={club.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
                 </div>
                 <div className="border-b border-line py-4">
@@ -296,7 +296,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
         {principal?.message && (
           <section className="grid gap-8 border-b border-line bg-paper py-10 sm:gap-12 sm:py-14 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <div className="relative mx-auto w-full max-w-sm">
-              <div className="aspect-[4/5] overflow-hidden bg-navy-900">
+              <div className="aspect-4/5 overflow-hidden bg-navy-900">
                 {principal.photo
                   ? <Img src={principal.photo} alt={principal.name} className="h-full w-full object-cover object-top" />
                   : <div className="grid h-full place-items-center"><img src={school?.logo} alt="" className="h-32 w-32 object-contain" /></div>}
@@ -322,7 +322,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
           <div className="lg:col-span-7">
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-crimson-600">{school?.sports_meet_title || 'Inter-house sports'}</p>
             <h2 className="mt-2 font-sans text-4xl font-semibold leading-tight text-navy-950 sm:text-5xl">One college. Four houses. Endless spirit.</h2>
-            <div className="relative mt-5 aspect-[16/9] overflow-hidden bg-navy-900">
+            <div className="relative mt-5 aspect-video overflow-hidden bg-navy-900">
               <Img src={SCHOOL_PHOTOS.athleticsRace} alt="Students competing in an athletics race" className="h-full w-full object-cover" />
             </div>
             <div className="border-b border-line py-3">
@@ -355,15 +355,15 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
               Explore the gallery <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2 lg:auto-rows-[15rem] lg:grid-cols-12">
+          <div className="grid gap-3 sm:grid-cols-2 lg:auto-rows-60 lg:grid-cols-12">
             {SCHOOL_LANDMARKS.slice(0, 3).map((landmark, index) => (
               <Link
                 key={landmark.id}
                 to="/gallery"
                 className={`group relative isolate block min-w-0 overflow-hidden bg-neutral-900 ${
                   index === 0
-                    ? 'aspect-[4/3] sm:col-span-2 lg:col-span-7 lg:row-span-2 lg:aspect-auto'
-                    : 'aspect-[4/3] lg:col-span-5 lg:aspect-auto'
+                    ? 'aspect-4/3 sm:col-span-2 lg:col-span-7 lg:row-span-2 lg:aspect-auto'
+                    : 'aspect-4/3 lg:col-span-5 lg:aspect-auto'
                 }`}
               >
                 <Img src={landmark.image} alt={landmark.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
@@ -393,7 +393,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
               <div className="divide-y divide-line">
                 {latestNews.map((story) => (
                   <Link key={story.slug} to={`/news/${story.slug}`} className="group grid gap-4 py-4 sm:grid-cols-[150px_1fr]">
-                    <div className="aspect-[4/3] overflow-hidden bg-navy-900">
+                    <div className="aspect-4/3 overflow-hidden bg-navy-900">
                       <Img src={story.image} alt={story.image_alt} className={`h-full w-full ${story.image_fit === 'contain' ? 'object-contain' : 'object-cover'}`} />
                     </div>
                     <div>
@@ -428,7 +428,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
                       <Link key={event.id} to={`/events/${event.slug}`} className="group grid grid-cols-[52px_1fr_auto] items-center gap-3 py-4">
                         <span className="text-center">
                           <span className="block font-sans text-3xl font-semibold leading-none text-crimson-600">{date.day}</span>
-                          <span className="mt-1 block text-sm font-semibold uppercase tracking-[0.1em] text-muted">{date.month}</span>
+                          <span className="mt-1 block text-sm font-semibold uppercase tracking-widest text-muted">{date.month}</span>
                         </span>
                         <span className="min-w-0">
                           <span className="block text-sm font-semibold uppercase tracking-[0.13em] text-muted">{event.category}</span>

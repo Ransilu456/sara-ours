@@ -7,10 +7,22 @@ import { dayMonth, fmtDate } from '../../lib/format'
 export function NewsCard({ n }: { n: News }) {
   return (
     <Link to={`/news/${n.slug}`} className="group flex h-full flex-col overflow-hidden border-b border-line bg-white transition-colors hover:border-crimson-600 dark:bg-neutral-950 dark:hover:border-neutral-300">
-      <div className="relative aspect-16/10 overflow-hidden bg-paper">
-        <Img src={n.image} alt={n.image_alt} className={`h-full w-full transition duration-500 ${n.image_fit === 'contain' ? 'object-contain' : 'object-cover group-hover:scale-[1.02]'}`} />
+      <div className="relative aspect-16/10 overflow-hidden bg-paper dark:bg-neutral-900">
+        {n.image ? (
+          <img
+            src={n.image}
+            alt={n.image_alt || n.title}
+            loading="lazy"
+            decoding="async"
+            className={`h-full w-full transition duration-500 ${n.image_fit === 'contain' ? 'object-contain p-2' : 'object-cover group-hover:scale-[1.02]'}`}
+          />
+        ) : (
+          <div className="grid h-full w-full place-items-center">
+            <img src="/assets/branding/saranath-crest-transparent.webp" alt="" className="h-1/3 max-h-24 w-auto opacity-30" />
+          </div>
+        )}
       </div>
-      <div className="flex flex-1 flex-col py-4">
+      <div className="flex flex-1 flex-col px-5 py-5 sm:px-6">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-crimson-600 dark:text-neutral-300">
           <span>{n.category}</span>
           {n.date && <><span aria-hidden="true" className="text-muted">/</span><time className="text-muted">{fmtDate(n.date)}</time></>}

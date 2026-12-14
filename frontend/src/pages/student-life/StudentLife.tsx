@@ -129,7 +129,7 @@ export default function StudentLife() {
           </div>
           {moments[0] && (
             <div className="grid gap-3 lg:grid-cols-[1.1fr_.9fr]">
-              <figure className="group relative aspect-[4/3] min-w-0 overflow-hidden bg-neutral-900 lg:aspect-auto">
+              <figure className="group relative aspect-4/3 min-w-0 overflow-hidden bg-neutral-900 lg:aspect-auto">
                 <Img src={moments[0].image} alt={moments[0].alt || moments[0].caption} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]" />
                 <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent" />
                 <figcaption className="absolute inset-x-0 bottom-0 p-4 text-white sm:p-6">
@@ -139,7 +139,7 @@ export default function StudentLife() {
               </figure>
               <div className="grid grid-cols-2 gap-3">
                 {moments.slice(1).map((photo) => (
-                  <figure key={photo.id} className="group relative aspect-[4/3] min-w-0 overflow-hidden bg-neutral-900">
+                  <figure key={photo.id} className="group relative aspect-4/3 min-w-0 overflow-hidden bg-neutral-900">
                     <Img src={photo.image} alt={photo.alt || photo.caption} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
                     <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
                     <figcaption className="absolute inset-x-0 bottom-0 p-2.5 text-xs font-medium leading-snug text-white sm:p-3 sm:text-sm">{photo.caption}</figcaption>

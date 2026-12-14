@@ -1,11 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { api, ApiError, setCsrf } from '../../lib/api'
-
-export interface Me { id: number; username: string; full_name: string; role: 'superadmin' | 'editor'; totp_enabled: boolean; must_change_password: boolean; csrf_token: string }
-
-interface Ctx { me: Me | null; loading: boolean; setMe: (m: Me | null) => void; refresh: () => Promise<void>; logout: () => Promise<void> }
-const AuthCtx = createContext<Ctx>(null as unknown as Ctx)
-export const useAuth = () => useContext(AuthCtx)
+import { AuthCtx, type Me } from './auth'
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [me, setMeState] = useState<Me | null>(null)

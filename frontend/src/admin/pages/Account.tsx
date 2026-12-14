@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { ShieldCheck, ShieldOff, Smartphone } from 'lucide-react'
 import { api, ApiError } from '../../lib/api'
-import { useAuth } from '../auth/AuthProvider'
-import { PageTitle, toast } from '../components/AdminPrimitives'
+import { useAuth } from '../auth/auth'
+import { PageTitle } from '../components/AdminPrimitives'
+import { toast } from '../lib/toast'
 
 function PasswordForm({ onDone }: { onDone?: () => void }) {
   const [cur, setCur] = useState(''); const [pw, setPw] = useState(''); const [pw2, setPw2] = useState('')

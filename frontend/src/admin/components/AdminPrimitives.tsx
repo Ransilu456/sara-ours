@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { CheckCircle2, ImagePlus, Loader2, Plus, Trash2, X, AlertTriangle } from 'lucide-react'
+import { ImagePlus, Loader2, Plus, Trash2, X } from 'lucide-react'
 import { api, ApiError } from '../../lib/api'
 
 /* ------------------------------------------------------------- field types */
@@ -41,9 +41,9 @@ export function FormFields({ fields, values, onChange, errors = {} }: { fields: 
                 <span className="text-sm font-medium text-navy-900">{f.label}</span>
               </label>
             )}
-            {f.type === 'image' && <ImageInput value={(v as string) ?? ''} onChange={(p) => set(f.name, p)} />}
+            {f.type === 'image' && <ImageInput value={(v as string) ?? ''} onChange={(p) => set(f.name, p)} recommended={f.help} />}
             {f.type === 'list' && <ListInput value={(v as string[]) ?? []} onChange={(l) => set(f.name, l)} />}
-            {f.help && <p className="mt-1 text-xs text-muted">{f.help}</p>}
+            {f.help && f.type !== 'image' && <p className="mt-1 text-xs text-muted">{f.help}</p>}
             {err && <p className="mt-1 text-xs font-medium text-red-600">{err}</p>}
           </div>
         )
@@ -52,7 +52,7 @@ export function FormFields({ fields, values, onChange, errors = {} }: { fields: 
   )
 }
 
-function ImageInput({ value, onChange }: { value: string; onChange: (p: string) => void }) {
+function ImageInput({ value, onChange, recommended }: { value: string; onChange: (p: string) => void; recommended?: string }) {
   const ref = useRef<HTMLInputElement>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -64,18 +64,25 @@ function ImageInput({ value, onChange }: { value: string; onChange: (p: string) 
     try { onChange((await api<{ path: string }>('/api/admin/upload', { method: 'POST', form: fd })).path) } catch (e) { setErr(e instanceof ApiError ? e.message : 'Upload failed') } finally { setBusy(false) }
   }
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-      <div className="grid h-28 w-44 shrink-0 place-items-center overflow-hidden rounded-xl bg-paper ring-1 ring-line">
-        {value ? <img src={value} alt="" className="h-full w-full object-cover" /> : <ImagePlus className="h-7 w-7 text-muted" />}
-      </div>
-      <div className="space-y-2">
-        <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
-        <div className="flex gap-2">
-          <button type="button" className="btn-outline py-2" onClick={() => ref.current?.click()} disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}{value ? 'Replace' : 'Upload'} image</button>
-          {value && <button type="button" className="btn py-2 text-red-600 hover:bg-red-50" onClick={() => onChange('')}>Remove</button>}
+    <div className="flex flex-col gap-3 rounded-xl border border-line bg-paper/40 p-3">
+      {recommended && (
+        <div className="rounded-lg border border-navy-700/10 bg-white px-3 py-2 text-xs leading-5 text-navy-900" role="note">
+          <span className="font-semibold">Recommended size:</span> {recommended}
         </div>
-        <p className="text-xs text-muted">JPG, PNG or WebP up to 6 MB. Location data in photos is removed automatically.</p>
-        {err && <p className="text-xs font-medium text-red-600">{err}</p>}
+      )}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="grid aspect-video h-28 shrink-0 place-items-center overflow-hidden rounded-lg bg-paper ring-1 ring-line">
+          {value ? <img src={value} alt="Selected image preview" className="h-full w-full object-contain" /> : <ImagePlus className="h-7 w-7 text-muted" />}
+        </div>
+        <div className="space-y-2">
+          <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />
+          <div className="flex gap-2">
+            <button type="button" className="btn-outline py-2" onClick={() => ref.current?.click()} disabled={busy}>{busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}{value ? 'Replace' : 'Upload'} image</button>
+            {value && <button type="button" className="btn py-2 text-red-600 hover:bg-red-50" onClick={() => onChange('')}>Remove</button>}
+          </div>
+          <p className="text-xs text-muted">JPG, PNG or WebP up to 6 MB. Location data in photos is removed automatically.</p>
+          {err && <p className="text-xs font-medium text-red-600">{err}</p>}
+        </div>
       </div>
     </div>
   )
@@ -121,27 +128,6 @@ export function Drawer({ open, title, onClose, children, footer }: { open: boole
   )
 }
 
-let toastFn: (msg: string, kind?: 'ok' | 'err') => void = () => {}
-export const toast = (msg: string, kind: 'ok' | 'err' = 'ok') => toastFn(msg, kind)
-export function Toaster() {
-  const [items, setItems] = useState<{ id: number; msg: string; kind: 'ok' | 'err' }[]>([])
-  toastFn = (msg, kind = 'ok') => {
-    const id = Date.now() + Math.random()
-    setItems((x) => [...x, { id, msg, kind }])
-    setTimeout(() => setItems((x) => x.filter((i) => i.id !== id)), 3500)
-  }
-  return (
-    <div className="fixed bottom-5 left-1/2 z-100 flex -translate-x-1/2 flex-col items-center gap-2" aria-live="polite">
-      <AnimatePresence>
-        {items.map((t) => (
-          <motion.div key={t.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className={`flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium text-white shadow-xl ${t.kind === 'ok' ? 'bg-navy-900' : 'bg-red-600'}`}>
-            {t.kind === 'ok' ? <CheckCircle2 className="h-4 w-4 text-white/75" /> : <AlertTriangle className="h-4 w-4" />}{t.msg}
-          </motion.div>
-        ))}
-      </AnimatePresence>
-    </div>
-  )
-}
 
 export function ConfirmDelete({ label, onConfirm }: { label: string; onConfirm: () => Promise<void> }) {
   const [ask, setAsk] = useState(false)

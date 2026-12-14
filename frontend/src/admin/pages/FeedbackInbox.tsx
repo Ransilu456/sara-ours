@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { ArrowLeft, Lock } from 'lucide-react'
 import { api, ApiError } from '../../lib/api'
-import { useAuth } from '../auth/AuthProvider'
-import { ConfirmDelete, PageTitle, toast } from '../components/AdminPrimitives'
+import { useAuth } from '../auth/auth'
+import { ConfirmDelete, PageTitle } from '../components/AdminPrimitives'
+import { toast } from '../lib/toast'
 
 interface FB { id: number; section: string; name: string; subject: string; message: string; status: string; admin_note: string; created_at: string }
 const STATUS = ['new', 'read', 'resolved', 'archived']

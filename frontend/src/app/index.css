@@ -17,6 +17,25 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme {
+  --spacing-13: 3.25rem;
+  --spacing-17: 4.25rem;
+  --spacing-19.5: 4.875rem;
+  --spacing-22.5: 5.625rem;
+  --spacing-45: 11.25rem;
+  --spacing-52.5: 13.125rem;
+  --spacing-55: 13.75rem;
+  --spacing-65: 16.25rem;
+  --spacing-90: 22.5rem;
+  --spacing-105: 26.25rem;
+  --spacing-110: 27.5rem;
+  --spacing-112: 28rem;
+  --spacing-155: 38.75rem;
+
+  --container-70: 17.5rem;
+  --container-90: 22.5rem;
+  --container-105: 26.25rem;
+  --container-155: 38.75rem;
+
   --color-navy-950: #030b20;
   --color-navy-900: #06173d;
   --color-navy-800: #0b2457;

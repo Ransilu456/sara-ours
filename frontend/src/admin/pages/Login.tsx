@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { motion } from 'motion/react'
 import { Eye, EyeOff, Lock, Moon, ShieldCheck, Sun } from 'lucide-react'
 import { api, ApiError } from '../../lib/api'
-import { useAuth, type Me } from '../auth/AuthProvider'
+import { useAuth, type Me } from '../auth/auth'
 
 export default function Login({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: () => void }) {
   const { setMe } = useAuth()
@@ -29,7 +29,7 @@ export default function Login({ theme, toggleTheme }: { theme: 'dark' | 'light';
   return (
     <div className="grid min-h-screen bg-neutral-100 dark:bg-neutral-950 lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-neutral-950 lg:block">
-        <img src="/assets/school/campus/hero-sunset.jpeg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-85" />
+        <img src="/assets/school/college/hero-sunset.jpeg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-85" />
         <div className="absolute inset-0 bg-linear-to-br from-black/45 via-black/30 to-black/80" />
         <div className="relative flex h-full flex-col justify-between border-r border-white/10 p-12 text-white">
           <div className="flex items-center gap-3"><img src="/assets/branding/saranath-crest-transparent.webp" alt="" className="h-14" /><div className="font-sans text-2xl font-bold">Saranath College</div></div>

@@ -49,7 +49,7 @@ export default function EventsTV({ upcoming, past }: { upcoming: SchoolEvent[]; 
                 transition={{ duration: 0.4 }}
               >
                 <motion.img
-                  src={event.image || '/assets/school/campus/hero-sunset.jpeg'}
+                  src={event.image || '/assets/school/college/hero-sunset.jpeg'}
                   alt={event.image_alt}
                   loading="eager"
                   decoding="async"

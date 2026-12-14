@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowRight, CalendarDays, Image, Inbox, Newspaper, Trophy } from 'lucide-react'
 import { api } from '../../lib/api'
-import { useAuth } from '../auth/AuthProvider'
+import { useAuth } from '../auth/auth'
 
 interface DashboardData {
   news: number

@@ -62,14 +62,14 @@ export default function NewsList() {
             </label>
           </div>
 
-          {!data && <div className="grid gap-8 py-8 lg:grid-cols-[1.55fr_0.85fr]"><Skeletons n={1} className="aspect-[16/9]" /><Skeletons n={3} className="h-24" /></div>}
+          {!data && <div className="grid gap-8 py-8 lg:grid-cols-[1.55fr_0.85fr]"><Skeletons n={1} className="aspect-video" /><Skeletons n={3} className="h-24" /></div>}
           {data && list.length === 0 && <p className="border-b border-line py-16 text-center text-base text-muted">No stories match your search.</p>}
 
           {featured && (
             <div className="border-b border-line py-8 lg:py-10">
               <article className="group">
                 <Link to={`/news/${featured.slug}`} className="block">
-                  <div className="aspect-[16/9] overflow-hidden bg-paper">
+                  <div className="aspect-video overflow-hidden bg-paper">
                     {featured.image && (
                       <Img
                         src={featured.image}
@@ -78,7 +78,7 @@ export default function NewsList() {
                       />
                     )}
                   </div>
-                  <div className="border-b border-line py-5">
+                  <div className="border-b border-line px-5 py-5 sm:px-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-crimson-600 dark:text-neutral-300">
                       {featured.category}{featured.date && <> <span className="px-2 text-muted">/</span>{fmtDate(featured.date)}</>}
                     </p>

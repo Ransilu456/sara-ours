@@ -72,7 +72,7 @@ export default function Academics() {
                       onClick={toggleAL}
                       aria-expanded={showStreams}
                       aria-controls="al-streams"
-                      className={`card group relative flex h-full w-full flex-col overflow-hidden text-left transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,.26)] dark:!border-neutral-700 dark:!bg-neutral-900 dark:!text-neutral-100 ${showStreams ? 'ring-2 ring-gold-500' : ''}`}
+                      className={`card group relative flex h-full w-full flex-col overflow-hidden text-left transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-18px_rgba(0,0,0,.26)] dark:border-neutral-700! dark:bg-neutral-900! dark:text-neutral-100! ${showStreams ? 'ring-2 ring-gold-500' : ''}`}
                     >
                       <div className="flex items-center gap-4 p-5 sm:p-6">
                         <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-gold-500/40 bg-paper font-sans text-xl font-bold text-navy-900 tabular-nums sm:h-14 sm:w-14 sm:text-2xl dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100">{i + 1}</div>
@@ -92,7 +92,7 @@ export default function Academics() {
                 )
               }
               return (
-                <Reveal key={l.id} delay={i * 0.08} className="card relative flex h-full flex-col overflow-hidden dark:!border-neutral-700 dark:!bg-neutral-900">
+                <Reveal key={l.id} delay={i * 0.08} className="card relative flex h-full flex-col overflow-hidden dark:border-neutral-700! dark:bg-neutral-900!">
                   <div className="flex items-center gap-4 p-5 sm:p-6">
                     <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-gold-500/40 bg-paper font-sans text-xl font-bold text-navy-900 tabular-nums sm:h-14 sm:w-14 sm:text-2xl dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100">{i + 1}</div>
                     <div><div className="text-xs font-bold uppercase tracking-[0.18em] text-gold-600 dark:text-neutral-200">{l.grade_range}</div><h3 className="font-sans text-xl font-semibold text-navy-900 sm:text-2xl dark:text-neutral-50">{l.name}</h3></div>
@@ -113,7 +113,7 @@ export default function Academics() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="mt-12 scroll-mt-24 rounded-3xl border border-line bg-white p-6 shadow-[0_12px_36px_-18px_rgba(0,0,0,.16)] sm:mt-16 sm:p-10 dark:!border-neutral-700 dark:!bg-neutral-900"
+                className="mt-12 scroll-mt-24 rounded-3xl border border-line bg-white p-6 shadow-[0_12px_36px_-18px_rgba(0,0,0,.16)] sm:mt-16 sm:p-10 dark:border-neutral-700! dark:bg-neutral-900!"
               >
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                   <SectionHeading
@@ -147,8 +147,8 @@ export default function Academics() {
                           }}
                           className={`group relative flex flex-row items-center gap-3 overflow-hidden rounded-2xl p-2.5 text-left transition duration-300 sm:flex-col sm:items-stretch sm:gap-0 sm:p-0 ${
                             isActive
-                              ? 'bg-white text-navy-900 ring-2 ring-gold-500 shadow-[0_12px_28px_-18px_rgba(0,0,0,.22)] dark:!bg-neutral-800 dark:!text-neutral-50'
-                              : 'border border-line bg-paper text-navy-900 hover:-translate-y-0.5 hover:border-navy-900/25 hover:bg-white hover:shadow-md dark:border-neutral-700 dark:text-neutral-200 dark:hover:!bg-neutral-800'
+                              ? 'bg-white text-navy-900 ring-2 ring-gold-500 shadow-[0_12px_28px_-18px_rgba(0,0,0,.22)] dark:bg-neutral-800! dark:text-neutral-50!'
+                              : 'border border-line bg-paper text-navy-900 hover:-translate-y-0.5 hover:border-navy-900/25 hover:bg-white hover:shadow-md dark:border-neutral-700 dark:text-neutral-200 dark:hover:bg-neutral-800!'
                           }`}
                         >
                           <div className="relative h-16 w-20 shrink-0 overflow-hidden bg-neutral-100 sm:aspect-16/10 sm:h-auto sm:w-full dark:bg-neutral-800">
@@ -179,8 +179,8 @@ export default function Academics() {
 
                   <div ref={detailRef} className="scroll-mt-20">
                   <AnimatePresence mode="wait">
-                    <motion.div key={s.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.28 }} className="card overflow-hidden dark:!border-neutral-700 dark:!bg-neutral-900">
-                      <div className="grid bg-white text-navy-900 md:grid-cols-[1.05fr_0.95fr] dark:!bg-neutral-900 dark:text-neutral-100">
+                    <motion.div key={s.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.28 }} className="card overflow-hidden dark:border-neutral-700! dark:bg-neutral-900!">
+                      <div className="grid bg-white text-navy-900 md:grid-cols-[1.05fr_0.95fr] dark:bg-neutral-900! dark:text-neutral-100">
                         <div className="relative aspect-4/3 overflow-hidden bg-paper md:h-90 md:aspect-auto">
                           {s.image === SCHOOL_PHOTOS.mainHall || s.image === SCHOOL_PHOTOS.scienceSection ? (
                             <Img src={s.image} alt={s.name} loading="eager" className="h-full w-full object-cover object-center" />

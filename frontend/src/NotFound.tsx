@@ -49,13 +49,13 @@ export default function NotFound() {
             </nav>
           </div>
 
-          <figure className="relative aspect-[4/3] overflow-hidden bg-neutral-900">
+          <figure className="relative aspect-4/3 overflow-hidden bg-neutral-900">
             <img
               src={SCHOOL_PHOTOS.groundsStudents}
               alt="Students walking across the Saranath College grounds"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/20" />
+            <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-black/20" />
             <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-5 text-white sm:p-7">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/75">Saranath College · Kuliyapitiya</p>

@@ -86,7 +86,7 @@ export default function Events() {
                 <div className="grid gap-x-8 gap-y-8 md:grid-cols-2">
                   {featured.map((event) => (
                     <article key={event.title} className="group min-w-0 border-y border-line">
-                      <div className="aspect-[16/10] overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+                      <div className="aspect-16/10 overflow-hidden bg-neutral-100 dark:bg-neutral-900">
                         <img
                           src={event.image}
                           alt={event.imageAlt}

@@ -83,7 +83,7 @@ dist/                     # Generated production frontend; do not edit directly
 
 ### Images and uploads
 
-- Commit bundled images under `backend/assets/public/`. Express serves these at `/assets/...`; for example, `backend/assets/public/school/campus/hero-sunset.jpeg` is available at `/assets/school/campus/hero-sunset.jpeg`.
+- Commit bundled images under `backend/assets/public/`. Express serves these at `/assets/...`; for example, `backend/assets/public/school/college/hero-sunset.jpeg` is available at `/assets/school/college/hero-sunset.jpeg`.
 - Use descriptive, lowercase, hyphen-separated filenames in the appropriate category folder.
 - Original/unoptimized files are kept under `backend/assets/source-images/`; this directory is not mounted as a public URL.
 - Admin uploads are stored separately under `data/uploads/` and served from `/uploads/...`. The directory must be writable and backed up by the deployment host.

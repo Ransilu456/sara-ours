@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { KeyRound, Plus, ShieldCheck } from 'lucide-react'
 import { api, ApiError } from '../../lib/api'
-import { useAuth } from '../auth/AuthProvider'
-import { Drawer, FormFields, PageTitle, toast, type Field } from '../components/AdminPrimitives'
+import { useAuth } from '../auth/auth'
+import { Drawer, FormFields, PageTitle, type Field } from '../components/AdminPrimitives'
+import { toast } from '../lib/toast'
 
 interface U { id: number; username: string; full_name: string; role: string; is_active: boolean; totp_enabled: boolean; last_login_at: string | null }
 

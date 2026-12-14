@@ -5,27 +5,7 @@ import { ChevronDown, ChevronRight, Menu, Moon, Sun, X } from 'lucide-react'
 import { useSettings } from '../../lib/hooks'
 import SchoolCrest from '../ui/SchoolCrest'
 
-type Item = { to: string; label: string; children?: { to: string; label: string; note: string }[] }
-export const NAV: Item[] = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/academics', label: 'Academics' },
-  {
-    to: '/student-life', label: 'Student Life', children: [
-      { to: '/student-life', label: 'Student Life', note: 'Beyond the classroom' },
-      { to: '/clubs', label: 'Clubs, Societies & Sports', note: 'Find your community' },
-      { to: '/houses', label: 'Houses & Sports Meet', note: 'Live house standings' },
-      { to: '/gallery', label: 'Gallery', note: 'Moments from school life' },
-    ],
-  },
-  {
-    to: '/news', label: 'News & Events', children: [
-      { to: '/news', label: 'Latest School News', note: 'Stories and announcements' },
-      { to: '/events', label: 'Upcoming & Past Events', note: 'The school calendar' },
-    ],
-  },
-  { to: '/contact', label: 'Contact' },
-]
+import { NAV } from './nav'
 
 export default function Navbar() {
   const { pathname } = useLocation()
@@ -95,7 +75,7 @@ export default function Navbar() {
   return (
     <>
       <header className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur ${darkHome ? 'border-white/10 bg-black/85' : 'border-line bg-white/95'}`}>
-        <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-[76px]">
+        <div className="wrap flex h-16 items-center justify-between gap-4 sm:h-19">
           <Link to="/" className="flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap" aria-label="Saranath College home">
             <SchoolCrest src={logo} className="h-9 w-9 sm:h-10 sm:w-10" imageClassName="h-9 w-9 sm:h-10 sm:w-10" />
             <span className={`font-sans text-xl font-semibold tracking-tight sm:text-2xl ${darkHome ? 'text-white' : 'text-[#171717]'}`}>

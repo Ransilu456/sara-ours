@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Pencil, Plus, Search } from 'lucide-react'
 import { api, ApiError } from '../../lib/api'
-import { ConfirmDelete, Drawer, FormFields, PageTitle, toast, type Field } from './AdminPrimitives'
+import { ConfirmDelete, Drawer, FormFields, PageTitle, type Field } from './AdminPrimitives'
+import { toast } from '../lib/toast'
 
 export interface ResourceConfig {
   key: string

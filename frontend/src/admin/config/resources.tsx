@@ -57,7 +57,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
       { name: 'excerpt', label: 'Short summary', type: 'textarea', rows: 2, help: 'Shown on cards and on Saranath TV.' },
       { name: 'body', label: 'Full description', type: 'textarea', rows: 6 },
       { name: 'outcome', label: 'Highlights & results', type: 'textarea', rows: 3 },
-      { name: 'image', label: 'Photo', type: 'image' },
+      { name: 'image', label: 'Photo', type: 'image', help: '1600 x 900 px, 16:9 ratio. Use a wide, high-resolution event photo.' },
       { name: 'image_alt', label: 'Photo description', type: 'text', span: 2 },
       { name: 'image_fit', label: 'Photo fit', type: 'select', options: [['cover', 'Fill frame'], ['contain', 'Show full image']] },
       { name: 'published', label: 'Show on the website', type: 'bool' },
@@ -116,7 +116,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
       },
       { name: 'excerpt', label: 'Short summary', type: 'textarea', rows: 2 },
       { name: 'body', label: 'Story', type: 'textarea', rows: 10, help: 'Leave a blank line between paragraphs.' },
-      { name: 'image', label: 'Photo', type: 'image' },
+      { name: 'image', label: 'Photo', type: 'image', help: '1600 x 900 px, 16:9 ratio. Keep the main subject in the center.' },
       { name: 'image_alt', label: 'Photo description', type: 'text', span: 2 },
       { name: 'image_fit', label: 'Photo fit', type: 'select', options: [['cover', 'Fill frame'], ['contain', 'Show full image']] },
       { name: 'featured', label: 'Featured story', type: 'bool' },
@@ -141,7 +141,7 @@ export const RESOURCES: Record<string, ResourceConfig> = {
     sub: 'Add photos from current school events and activities.',
     defaults: { image: '', caption: '', alt: '', category: 'community', size: 'normal', position: 0 },
     fields: [
-      { name: 'image', label: 'Photo', type: 'image', required: true },
+      { name: 'image', label: 'Photo', type: 'image', required: true, help: 'Normal: 1200 x 1200 px. Wide: 1600 x 900 px. Tall: 900 x 1200 px.' },
       { name: 'caption', label: 'Caption', type: 'text', span: 2 },
       { name: 'alt', label: 'Photo description', type: 'text', span: 2 },
       {
