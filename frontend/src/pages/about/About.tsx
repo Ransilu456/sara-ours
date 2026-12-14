@@ -63,7 +63,7 @@ export default function About() {
 
       <section className="bg-paper py-12 text-center text-navy-900 sm:py-16">
         <div className="wrap">
-          <Reveal><img src={s?.logo} alt="Saranath College crest" className="mx-auto h-14 sm:h-16" /></Reveal>
+          <Reveal><img src={s?.logo} alt="සරණත් විදුහල් ලාංඡනය" className="mx-auto h-14 sm:h-16" /></Reveal>
           <Reveal delay={0.06}><div className="eyebrow mt-3">Our Motto</div></Reveal>
           <Reveal delay={0.1}><div className="mt-2 font-sinhala text-2xl font-bold text-navy-900 sm:text-4xl">{s?.motto_si}</div></Reveal>
           <Reveal delay={0.14}><div className="mt-2 font-sans text-lg italic text-muted sm:text-xl">“{s?.motto_en}”</div></Reveal>

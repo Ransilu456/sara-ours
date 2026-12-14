@@ -72,7 +72,7 @@ function ImageInput({ value, onChange, recommended }: { value: string; onChange:
       )}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
         <div className="grid aspect-video h-28 shrink-0 place-items-center overflow-hidden rounded-lg bg-paper ring-1 ring-line">
-          {value ? <img src={value} alt="Selected image preview" className="h-full w-full object-contain" /> : <ImagePlus className="h-7 w-7 text-muted" />}
+          {value ? <img src={value} alt="තෝරාගත් රූපයේ පෙරදසුන" className="h-full w-full object-contain" /> : <ImagePlus className="h-7 w-7 text-muted" />}
         </div>
         <div className="space-y-2">
           <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => e.target.files?.[0] && upload(e.target.files[0])} />

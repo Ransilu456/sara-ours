@@ -180,7 +180,7 @@ export default function HomePreview() {
           <>
             <Img
               src={SCHOOL_PHOTOS.heroSunset}
-              alt="Saranath College at sunset"
+              alt="සවස් වෙලාවේ සරණත් විදුහල් පරිසරය"
               loading="eager"
               className="absolute inset-0 h-full w-full object-cover opacity-65"
             />
@@ -222,7 +222,7 @@ export default function HomePreview() {
           {!dark && (
             <figure>
               <div className="aspect-4/3 overflow-hidden bg-[#e6e3dd]">
-                <Img src={SCHOOL_PHOTOS.heroSunset} alt="Saranath College at sunset" loading="eager" className="h-full w-full object-cover" />
+                <Img src={SCHOOL_PHOTOS.heroSunset} alt="සවස් වෙලාවේ සරණත් විදුහල් පරිසරය" loading="eager" className="h-full w-full object-cover" />
               </div>
             </figure>
           )}
@@ -389,7 +389,7 @@ export default function HomePreview() {
           >
             <Img
               src={SCHOOL_PHOTOS.groundsStudents}
-              alt="Students walking across the Saranath College grounds"
+              alt="සරණත් විදුහල් ක්‍රීඩා පිටිය හරහා පනිමින් යන සිසුන්"
               className="absolute inset-0 h-full w-full object-cover object-center opacity-65 transition duration-700 group-hover:scale-[1.02] group-hover:opacity-75"
             />
             <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-black/70 via-black/25 to-black/20" />

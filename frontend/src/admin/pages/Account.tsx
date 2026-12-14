@@ -67,7 +67,7 @@ export default function Account() {
           ) : setup ? (
             <form onSubmit={confirm} className="mt-5 space-y-4">
               <ol className="list-decimal space-y-1 pl-5 text-sm text-muted"><li>Open your authenticator app and scan this code.</li><li>Type the 6-digit code it shows.</li></ol>
-              <img src={setup.qr_svg_data_url} alt="QR code for authenticator app" className="h-48 w-48 rounded-xl bg-white p-2 ring-1 ring-line" />
+              <img src={setup.qr_svg_data_url} alt="තහවුරු කිරීමේ යෙදුම සඳහා QR කේතය" className="h-48 w-48 rounded-xl bg-white p-2 ring-1 ring-line" />
               <p className="text-xs text-muted">Can't scan? Enter this key: <code className="break-all rounded bg-paper px-1.5 py-0.5">{setup.secret}</code></p>
               <input className="field text-center font-sans text-xl tracking-[0.4em]" inputMode="numeric" maxLength={6} value={otp} onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))} placeholder="000000" required />
               <button className="btn-navy">Confirm and turn on</button>

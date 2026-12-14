@@ -13,7 +13,7 @@ export default function VisionMissionSection({ showCta = true, bg = 'bg-white' }
             <div className="aspect-3/4 overflow-hidden">
               <Img
                 src={SCHOOL_PHOTOS.visionMissionTree}
-                alt="Wooden plaques carved in the shape of Sri Lanka displaying the Sinhala Vision and Mission of Saranath College on the school mango tree"
+                alt="සරණත් විදුහල් දැක්ම සහ මෙහෙවර වගු මංගු ගසේ සුරතල වූ ශ්‍රී ලංකා හැඩයේ ලී ලාංඡන"
                 className="h-full w-full object-cover object-center transition duration-700 hover:scale-[1.03]"
               />
             </div>

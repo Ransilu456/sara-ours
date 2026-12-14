@@ -102,7 +102,7 @@ function Shell({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: (
   )
 
   return (
-    <div className="min-h-screen bg-paper dark:bg-black lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
+    <div className="h-dvh overflow-hidden bg-paper dark:bg-black lg:grid lg:grid-cols-[248px_minmax(0,1fr)]">
       <aside className="sticky top-0 hidden h-screen lg:block">{sidebar}</aside>
       <AnimatePresence>
         {open && (
@@ -111,7 +111,7 @@ function Shell({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: (
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="min-w-0">
+      <div className="h-dvh min-w-0 overflow-hidden">
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-white/90 px-4 backdrop-blur dark:border-white/10 dark:bg-[#090909]/95 sm:h-16 sm:px-8">
           <div className="flex items-center gap-3">
             <button className="grid h-11 w-11 place-items-center border border-line transition hover:bg-paper dark:border-white/10 dark:hover:bg-white/5 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}><Menu className="h-5 w-5" /></button>
@@ -128,7 +128,7 @@ function Shell({ theme, toggleTheme }: { theme: 'dark' | 'light'; toggleTheme: (
             <button onClick={logout} className="grid h-11 w-11 place-items-center text-muted transition hover:bg-neutral-100 hover:text-neutral-950 dark:hover:bg-white/5 dark:hover:text-white" aria-label="Sign out" title="Sign out"><LogOut className="h-4 w-4" /></button>
           </div>
         </header>
-        <main className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-9">
+        <main className="h-[calc(100dvh-56px)] overflow-y-auto px-4 py-6 sm:h-[calc(100dvh-64px)] sm:px-8 sm:py-9">
           <AnimatePresence mode="wait">
             <motion.div key={pathname} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
               <Routes>

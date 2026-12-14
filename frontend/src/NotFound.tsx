@@ -52,7 +52,7 @@ export default function NotFound() {
           <figure className="relative aspect-4/3 overflow-hidden bg-neutral-900">
             <img
               src={SCHOOL_PHOTOS.groundsStudents}
-              alt="Students walking across the Saranath College grounds"
+              alt="සරණත් විදුහල් ක්‍රීඩා පිටිය හරහා පනිමින් යන සිසුන්"
               className="absolute inset-0 h-full w-full object-cover"
             />
             <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-black/75 via-black/10 to-black/20" />

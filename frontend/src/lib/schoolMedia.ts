@@ -7,7 +7,7 @@ export const SCHOOL_PHOTOS = {
   corridorPalm: '/assets/school/college/corridor-palm.jpeg',
   corridorWhite: '/assets/school/college/corridor-white.jpeg',
   corridorGajaba: '/assets/school/college/corridor-gajaba.jpeg',
-  muralSriLanka: '/assets/school/learning/science-section.webp',
+  muralSriLanka: '/assets/school/college/mural-sri-lanka.jpg',
   muralWorldMap: '/assets/school/college/mural-world-map.jpg',
   groundsStudents: '/assets/school/college/grounds-students.jpg',
   groundsSky: '/assets/school/college/grounds-sky.jpg',
@@ -54,7 +54,7 @@ export const SCHOOL_LANDMARKS: SchoolLandmark[] = [
     title: 'Budu Medura',
     subtitle: 'බුදු මැදුර',
     description:
-      'A quiet place at the college for Buddhist observance and reflection.',
+      'බුද්ධාගමික සිහිකල්පනාව සහ පරිශීලනය සඳහා වන නිහඬ ස්ථානය.',
     image: SCHOOL_PHOTOS.muralSriLanka,
     orientation: 'landscape',
   },
@@ -81,7 +81,7 @@ export const SCHOOL_LANDMARKS: SchoolLandmark[] = [
     title: 'The Shade Tree & Courtyard',
     subtitle: 'A Meeting Place, Student Community',
     description:
-      'Beneath the canopy beside the stone benches and playing field, generations of Saranathians have gathered between classes and after sports practices.',
+      'Beneath the shade tree beside the stone benches and playing field, generations of Saranathians have gathered between classes and after sports practices.',
     image: SCHOOL_PHOTOS.groundsTreeCourtyard,
     orientation: 'landscape',
   },

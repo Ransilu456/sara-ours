@@ -151,7 +151,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
             <div className="aspect-4/3 overflow-hidden bg-navy-900 sm:aspect-16/10">
               <Img
                 src={SCHOOL_PHOTOS.heroSunset}
-                alt="Saranath College at sunset"
+                alt="සවස් වෙලාවේ සරණත් විදුහල් පරිසරය"
                 loading="eager"
                 className="h-full w-full object-cover"
               />
@@ -323,7 +323,7 @@ export default function Home({ showIntro = false }: { showIntro?: boolean }) {
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-crimson-600">{school?.sports_meet_title || 'Inter-house sports'}</p>
             <h2 className="mt-2 font-sans text-4xl font-semibold leading-tight text-navy-950 sm:text-5xl">One college. Four houses. Endless spirit.</h2>
             <div className="relative mt-5 aspect-video overflow-hidden bg-navy-900">
-              <Img src={SCHOOL_PHOTOS.athleticsRace} alt="Students competing in an athletics race" className="h-full w-full object-cover" />
+              <Img src={SCHOOL_PHOTOS.athleticsRace} alt="මලල ක්‍රීඩා තරගයකින් තරග කරන සරණත් සිසුන්" className="h-full w-full object-cover" />
             </div>
             <div className="border-b border-line py-3">
               <p className="text-sm font-semibold uppercase tracking-[0.16em] text-crimson-600">Compete · Connect · Celebrate</p>
